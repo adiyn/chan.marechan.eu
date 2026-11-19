@@ -66,7 +66,7 @@ if ($is_site_locked && !$is_admin) {
     <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>5chan - System Locked</title>
+        <title>5chan - Site Locked</title>
         <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
     </head>
     <body class="tui-root">
@@ -126,7 +126,7 @@ $messages = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5chan terminal</title>
+    <title>5chan - random</title>
     <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
 </head>
 <body class="tui-root">
