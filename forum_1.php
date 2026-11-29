@@ -102,12 +102,12 @@ if ($currentUser !== 'Anon') {
     $rgpdStmt->execute(['user' => $currentUser]);
     $userMessages = $rgpdStmt->fetchAll();
 
-    $exportLines = ["=== EXPORT RGPD DES MESSAGES (5chan) ===", "Utilisateur : " . $currentUser, "Date : " . date('Y-m-d H:i:s'), ""];
+    $exportLines = ["=== GDPR EXPORT (chan.marechan.eu) ===", "Utilisateur : " . $currentUser, "Date : " . date('Y-m-d H:i:s'), ""];
     foreach ($userMessages as $m) {
         $exportLines[] = "[{$m['date']}] {$m['message']}";
     }
     $exportBody = implode("\r\n", $exportLines);
-    $mailto_link = 'mailto:?subject=' . rawurlencode('[5chan] Export donnees') . '&body=' . rawurlencode($exportBody);
+    $mailto_link = 'mailto:?subject=' . rawurlencode('[chan.marechan.eu] Data Export') . '&body=' . rawurlencode($exportBody);
 }
 
 $stmt = $pdo->query('
