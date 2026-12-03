@@ -4,13 +4,20 @@ declare(strict_types=1);
 <header class="tui-status-top">
     <div class="tui-status-left">
         <a href="https://marechan.eu" class="tui-link">:/HOME/</a>
-		<select id="theme-selector" class="tui-dropdown" aria-label="Select terminal color theme">
-			<option class="tui-board-id">5chan/b</option>
-		</select>
+        <label for="board-selector" class="tui-mode-label">MODE:</label>
+		<? if ($_SESSION['logged_in']) { ?>
+            <select id="board-selector" class="tui-dropdown" aria-label="Select terminal color theme">
+			    <option class="tui-board-id">5chan/b</option>
+		    </select>
+        <?php } ?>
     </div>
     <div>
-		<span>[<?= $forum . " : " . $page_name ?>]</span>
-	</div>
+        <?php if ($page_name != "AUTH") { ?>
+            <span>[<?= $forum . " : " . $page_name ?>]</span>
+        <?php } else { ?>
+            <span>[ AUTH ]</span>
+        <?php } ?>
+    </div>
     <div class="tui-status-right">
         <label for="theme-selector" class="tui-mode-label">MODE:</label>
         <select id="theme-selector" class="tui-dropdown" aria-label="Select terminal color theme">

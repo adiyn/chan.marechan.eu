@@ -53,8 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         if ($currentUser === 'Anon') {
             $_SESSION['user'] = $user !== '' ? $user : null;
         }
-
-        header('Location: forum_1.php');
         exit;
     }
 }
@@ -66,7 +64,7 @@ if ($is_site_locked && !$is_admin) {
     <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>5chan - System Locked</title>
+        <title>5chan - Site Locked</title>
         <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
     </head>
     <body class="tui-root">
@@ -126,7 +124,7 @@ $messages = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5chan terminal</title>
+    <title>5chan - random</title>
     <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
 </head>
 <body class="tui-root">

@@ -534,6 +534,15 @@ html, body {
     width: 100%;
 }
 
+/* Under Construction */
+
+.under-construction {
+    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfCfcmeRSFrkEddIc8VW9bYGo44lpOw87r9sab1608kV7aP2LAd51uwYLW&s=10");
+    background-repeat: repeat;
+    background-size: contain;
+    background-position: center;
+}
+
 /* Mobile Fallback */
 @media (max-width: 600px) {
     .msg-row {
