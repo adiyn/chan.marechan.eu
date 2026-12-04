@@ -436,7 +436,7 @@ html, body {
 }
 
 .auth-label {
-    color: var(--mono-dim);
+    color: var(--mono);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -490,15 +490,13 @@ html, body {
 
 .tui-checkbox:checked::before {
     content: "X";
-    font-size: 9px;
-    font-weight: bold;
-    color: var(--mono-fg);
+    color: var(--mono);
 }
 
 .tui-inline-btn {
     background: transparent;
     border: none;
-    color: var(--mono-dim);
+    color: var(--mono);
     font-family: inherit;
     font-size: 11px;
     cursor: pointer;
@@ -537,10 +535,8 @@ html, body {
 /* Under Construction */
 
 .under-construction {
-    background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfCfcmeRSFrkEddIc8VW9bYGo44lpOw87r9sab1608kV7aP2LAd51uwYLW&s=10");
-    background-repeat: repeat;
-    background-size: contain;
-    background-position: center;
+    cursor: not-allowed;
+    color: var(--mono-dim);
 }
 
 /* Mobile Fallback */

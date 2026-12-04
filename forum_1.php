@@ -1,6 +1,5 @@
 <?php
 declare(strict_types=1);
-session_start();
 
 $forum = "/B";
 $page_name = "random";
@@ -53,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         if ($currentUser === 'Anon') {
             $_SESSION['user'] = $user !== '' ? $user : null;
         }
+	header('Location: forum_1.php');
         exit;
     }
 }
@@ -60,13 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
 if ($is_site_locked && !$is_admin) {
     http_response_code(503);
     ?>
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>5chan - Site Locked</title>
-        <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
-    </head>
     <body class="tui-root">
         <div class="tui-window" style="margin: auto; max-width: 400px; padding: 20px;">
 			<div class="window-titlebar">
@@ -76,7 +69,6 @@ if ($is_site_locked && !$is_admin) {
             <p style="padding-top: 10px;">ERR: Site locked for maintenance.</p>
         </div>
     </body>
-    </html>
     <?php
     exit;
 }
@@ -100,7 +92,7 @@ if ($currentUser !== 'Anon') {
     $rgpdStmt->execute(['user' => $currentUser]);
     $userMessages = $rgpdStmt->fetchAll();
 
-    $exportLines = ["=== GDPR EXPORT (chan.marechan.eu) ===", "Utilisateur : " . $currentUser, "Date : " . date('Y-m-d H:i:s'), ""];
+    $exportLines = ["=== GDPR EXPORT (chan.marechan.eu) ===", "User : " . $currentUser, "Date : " . date('Y-m-d H:i:s'), ""];
     foreach ($userMessages as $m) {
         $exportLines[] = "[{$m['date']}] {$m['message']}";
     }
@@ -118,15 +110,8 @@ $stmt = $pdo->query('
 ');
 
 $messages = $stmt->fetchAll();
+$currentUser = htmlspecialchars($currentUser);
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>5chan - random</title>
-    <link rel="stylesheet" href="src/style/style.css?v=<?= time() ?>">
-</head>
 <body class="tui-root">
     <?php require_once __DIR__ . '/header.php'; ?>
 
@@ -173,7 +158,7 @@ $messages = $stmt->fetchAll();
         <!-- Status / Notice Bar -->
         <div class="tui-status-sub">
             <div class="sub-left">
-                <span>USER: <?= htmlspecialchars($currentUser) ?></span>
+                <span>USER: <?= $currentUser ?></span>
                 <?php if ($is_chat_locked): ?>
                     <span class="badge-notice">[CHAT_LOCKED]</span>
                 <?php endif; ?>
@@ -185,12 +170,12 @@ $messages = $stmt->fetchAll();
                 <?php if ($currentUser !== 'Anon'): ?>
                     <a href="<?= $mailto_link ?>" class="tui-link">[RGPD]</a>
                 <?php endif; ?>
-                <a href="join.php?logout=1" class="tui-link">[DISCONNECT]</a>
-            </div>
+                <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
+	    </div>
         </div>
 
         <!-- Input Line -->
-        <form id="chat-input-line" class="tui-input-line" method="POST" action="index.php">
+        <form id="chat-input-line" class="tui-input-line" method="POST" action="forum_1.php">
             <div class="prompt-prefix">
                 <?php if ($currentUser === 'Anon'): ?>
                     <input 
@@ -198,13 +183,13 @@ $messages = $stmt->fetchAll();
                         id="username" 
                         name="username" 
                         placeholder="nick" 
-                        value="Anon"
+                        value=<?php echo "{$currentUser}"  ?>
                         class="tui-nick-input"
                         autocomplete="off"
                         <?= $is_chat_locked && !$is_admin ? 'disabled' : '' ?>
                     >
                 <?php else: ?>
-                    <span class="static-nick"><?= htmlspecialchars($currentUser) ?></span>
+                    <span class="static-nick"><?= $currentUser ?> </span>
                 <?php endif; ?>
                 <span class="prompt-cursor">&gt;</span>
             </div>
@@ -233,4 +218,3 @@ $messages = $stmt->fetchAll();
         }
     </script>
 </body>
-</html>
