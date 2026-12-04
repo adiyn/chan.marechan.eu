@@ -1,0 +1,147 @@
+/* admin ribbon */
+.tui-admin-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--mono-bg);
+    border-bottom: 1px dashed var(--mono-dim);
+    padding: 4px 8px;
+    font-size: 11px;
+    flex-wrap: wrap;
+}
+
+.bar-tag {
+    color: var(--mono-dim);
+    font-weight: bold;
+}
+
+/* chat window */
+.tui-buffer-container {
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    padding: 8px;
+    background: var(--mono-bg);
+}
+
+.tui-buffer {
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.msg-row {
+    display: grid;
+    grid-template-columns: max-content 120px 1fr;
+    gap: 8px;
+    word-break: break-word;
+}
+
+.col-time {
+    color: var(--mono-dim);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.col-user {
+    color: var(--mono-fg);
+    text-align: right;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.col-text {
+    color: var(--mono-fg);
+}
+
+.system-line {
+    color: var(--mono-dim);
+    font-style: italic;
+}
+
+/* terminal like input */
+.tui-input-line {
+    display: flex;
+    align-items: center;
+    background: var(--mono-bg);
+    padding: 4px 6px;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.prompt-prefix {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.tui-nick-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dotted var(--mono-dim);
+    color: var(--mono-fg);
+    font-family: inherit;
+    font-size: 13px;
+    width: 70px;
+    padding: 0 2px;
+}
+
+.tui-nick-input:focus {
+    outline: none;
+    border-bottom-color: var(--mono-fg);
+}
+
+.static-nick {
+    font-weight: bold;
+}
+
+.prompt-cursor {
+    user-select: none;
+    color: var(--mono-dim);
+}
+
+.tui-msg-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    color: var(--mono-fg);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 2px 4px;
+}
+
+.tui-msg-input:focus {
+    outline: none;
+}
+
+.tui-msg-input:disabled {
+    color: var(--mono-dim);
+    cursor: not-allowed;
+}
+
+.tui-submit-btn {
+    background: transparent;
+    border: 1px solid var(--mono-border);
+    color: var(--mono-fg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+
+.tui-submit-btn:hover:not(:disabled) {
+    background: var(--mono-inv-bg);
+    color: var(--mono-inv-fg);
+}
+
+.tui-submit-btn:disabled {
+    border-color: var(--mono-dim);
+    color: var(--mono-dim);
+    cursor: not-allowed;
+}

@@ -1,0 +1,159 @@
+/* center auth box */
+.auth-center-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-window {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid var(--mono-border);
+    background: var(--mono-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tab Bar */
+.tui-tab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--mono-border);
+}
+
+.tui-tab {
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--mono-border);
+    color: var(--mono-dim);
+    font-family: inherit;
+    font-size: 11px;
+    padding: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tui-tab:last-child {
+    border-right: none;
+}
+
+.tui-tab.active {
+    color: var(--mono-fg);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tui-tab:hover {
+    color: var(--mono-fg);
+}
+
+/* Form Layout */
+.tui-auth-form {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.auth-label {
+    color: var(--mono-fg);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.tui-field {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--mono-border);
+    color: var(--mono-fg);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+}
+
+.tui-field:focus {
+    outline: none;
+    background: var(--mono-bg);
+    box-shadow: 0 0 0 1px var(--mono-fg);
+}
+
+/* Utilities Row: Checkbox & Need Help */
+.auth-options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    margin: 2px 0;
+}
+
+.tui-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mono-dim);
+    cursor: pointer;
+    user-select: none;
+}
+
+.tui-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border: 1px solid var(--mono-border);
+    background: transparent;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+}
+
+.tui-checkbox:checked::before {
+    content: "X";
+    color: var(--mono-fg);
+}
+
+.tui-inline-btn {
+    background: transparent;
+    border: none;
+    color: var(--mono-dim);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.tui-inline-btn:hover {
+    color: var(--mono-fg);
+    text-decoration: underline;
+}
+
+/* Action Button Grid */
+.auth-action-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.auth-main-btn {
+    font-weight: bold;
+}
+
+.tui-full-divider {
+    border-bottom: 1px dashed var(--mono-dim);
+    margin: 0 16px 12px 16px;
+}
+
+.anon-form {
+    padding: 0 16px 16px 16px;
+}
+
+.full-w {
+    width: 100%;
+}

@@ -1,0 +1,10 @@
+/* Mobile Fallback */
+@media (max-width: 600px) {
+    .msg-row {
+        grid-template-columns: max-content 80px 1fr;
+        font-size: 12px;
+    }
+    .tui-status-top {
+        font-size: 11px;
+    }
+}

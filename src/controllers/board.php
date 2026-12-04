@@ -99,4 +99,17 @@ $effectiveGlobal = !empty($_SESSION['ignore_global_clear']) ? 0 : $globalClearId
 $minId = max($effectiveGlobal, (int) ($_SESSION['user_clear_id'] ?? 0));
 $isCleared = $minId > 0;
 
+$stmt = $pdo->prepare('
+    SELECT
+        `id`,
+        `user`,
+        `message`,
+        DATE_FORMAT(`date`, "%d/%m %H:%i:%s") AS `hour`
+    FROM `messages`
+    WHERE `id` > :min_id
+    ORDER BY `id` ASC
+');
+$stmt->execute(['min_id' => $minId]);
+$messages = $stmt->fetchAll();
+
 $view = __DIR__ . '/../views/board.php';

@@ -1,0 +1,68 @@
+/* themes */
+:root,
+[data-theme="term-mono"] {
+    --mono-bg: #000000;
+    --mono-fg: #ffffff;
+    --mono-dim: #777777;
+    --mono-inv-bg: #ffffff;
+    --mono-inv-fg: #000000;
+    --mono-border: #ffffff;
+    --font: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "Courier New", monospace;
+}
+
+[data-theme="term-green"] {
+    --mono-bg: #030a03;
+    --mono-fg: #33ff33;
+    --mono-dim: #1e701e;
+    --mono-inv-bg: #33ff33;
+    --mono-inv-fg: #030a03;
+    --mono-border: #33ff33;
+}
+
+[data-theme="term-amber"] {
+    --mono-bg: #0c0800;
+    --mono-fg: #ffb000;
+    --mono-dim: #805800;
+    --mono-inv-bg: #ffb000;
+    --mono-inv-fg: #0c0800;
+    --mono-border: #ffb000;
+}
+
+[data-theme="term-matrix"] {
+    --mono-bg: #000000;
+    --mono-fg: #00ff66;
+    --mono-dim: #005522;
+    --mono-inv-bg: #00ff66;
+    --mono-inv-fg: #000000;
+    --mono-border: #00aa44;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    background-color: var(--mono-bg);
+    color: var(--mono-fg);
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* scrollbar stuff */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--mono-bg);
+    border-left: 1px solid var(--mono-dim);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--mono-fg);
+}
