@@ -26,7 +26,7 @@ $is_chat_locked = ($rawSettings['chat_locked'] ?? '0') === '1';
 
 $ip_hash = hash_hmac('sha256', $_SERVER['REMOTE_ADDR'], IP_PEPPER);
 
-// Ban check runs BEFORE POST handling
+// ban check
 $banCheck = $pdo->prepare('
     SELECT `reason` FROM `chan_bans`
     WHERE `ip_hash` = :ip_hash
@@ -39,7 +39,7 @@ if ($ban = $banCheck->fetch()) {
     die('ACCESS DENIED: ' . htmlspecialchars($ban['reason'] ?? 'banned'));
 }
 
-// Site lock check runs BEFORE POST handling
+// site lock check
 if ($is_site_locked && !$is_admin) {
     http_response_code(503);
     $showHeader = false;
@@ -81,15 +81,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
         exit;
     }
 }
+$globalClearId = (int) ($rawSettings['chat_clear_id'] ?? 0);
 
-$stmt = $pdo->query('
-    SELECT
-        `user`,
-        `message`,
-        DATE_FORMAT(`date`, "%H:%i:%s") AS `hour`
-    FROM `messages`
-    ORDER BY `date` ASC
-');
-$messages = $stmt->fetchAll();
+if (isset($_GET['clear'])) {
+    if ($_GET['clear'] === '1') {
+        $_SESSION['user_clear_id'] = (int) $pdo->query('SELECT COALESCE(MAX(`id`), 0) FROM `messages`')->fetchColumn();
+        $_SESSION['ignore_global_clear'] = false;
+    } else {
+        $_SESSION['user_clear_id'] = 0;
+        $_SESSION['ignore_global_clear'] = true;
+    }
+    header('Location: index.php?page=board&b=' . urlencode($board['slug']));
+    exit;
+}
+
+$effectiveGlobal = !empty($_SESSION['ignore_global_clear']) ? 0 : $globalClearId;
+$minId = max($effectiveGlobal, (int) ($_SESSION['user_clear_id'] ?? 0));
+$isCleared = $minId > 0;
 
 $view = __DIR__ . '/../views/board.php';

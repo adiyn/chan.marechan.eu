@@ -18,8 +18,12 @@ switch ($action) {
         break;
 
     case 'clear_chat':
-        $pdo->query("TRUNCATE TABLE `messages`");
-        break;
+    $pdo->query("
+        UPDATE `site_settings`
+        SET `setting_value` = COALESCE((SELECT MAX(`id`) FROM `messages`), 0)
+        WHERE `setting_key` = 'chat_clear_id'
+    ");
+    break;
 }
 
 header('Location: index.php');

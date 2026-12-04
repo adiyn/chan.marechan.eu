@@ -27,7 +27,7 @@
             </form>
             <form method="POST" action="index.php?page=admin" onsubmit="return confirm('Purge ?');">
                 <input type="hidden" name="action" value="clear_chat">
-                <button type="submit" class="tui-btn">[TRUNCATE]</button>
+                <button type="submit" class="tui-btn">[SOFT_CLEAR]</button>
             </form>
         </section>
     <?php endif; ?>
@@ -62,9 +62,14 @@
         </div>
         <div class="sub-right">
             <?php if ($currentUser !== 'Anon'): ?>
-                <a href="index.php?page=export" class="tui-link">[RGPD]</a>
+                <a href="index.php?page=export" class="tui-link">[GDPR]</a>
             <?php endif; ?>
-            <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
+                <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
+            <?php if ($isCleared): ?>
+    		<a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear=0" class="tui-link">[RESTORE]</a>
+	    <?php else: ?>
+    		<a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear=1" class="tui-link">[CLEAR]</a>
+    	    <?php endif; ?>
         </div>
     </div>
 
