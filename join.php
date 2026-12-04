@@ -28,12 +28,13 @@ $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['join_anon'])) {
+        session_regenerate_id(true);
         $_SESSION['logged_in'] = true;
         $_SESSION['user'] = 'Anon';
         $_SESSION['is_admin'] = false;
-    }
-
-    if (isset($_POST['login'])) {
+        header('Location: index.php');
+        exit;
+    } elseif (isset($_POST['login'])) {
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
@@ -45,14 +46,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userData = $stmt->fetch();
 
             if ($userData && password_verify($password, $userData['password_hash'])) {
+                session_regenerate_id(true);
                 $_SESSION['logged_in'] = true;
+                $_SESSION['user_id'] = (int) $userData['id'];
                 $_SESSION['user'] = $userData['username'];
                 $_SESSION['is_admin'] = ($userData['role'] === 'admin');
+                header('Location: index.php');
+                exit;
             }
             $error = 'Invalid credentials';
         }
     }
 }
+
 ?>
 <body class="tui-root">
     <?php require_once __DIR__ . '/header.php'; ?>
