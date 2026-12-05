@@ -69,14 +69,12 @@ $lastId = !empty($messages) ? (int) end($messages)['id'] : ($minId ?? 0);
             <span id="js-error" class="badge-alert"<?= !empty($error) ? '' : ' hidden' ?>><?= !empty($error) ? '[ERR: ' . htmlspecialchars($error) . ']' : '' ?></span>
         </div>
         <div class="sub-right">
-            <?php if (!empty($showHistory)): ?>
-                <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>" class="tui-link">[HIDE_OLD]</a>
-            <?php else: ?>
-                <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;history=1" class="tui-link">[SHOW_ALL]</a>
+            <?php if (!empty($isCleared)): ?>
+            <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear_view=0" class="tui-link">[RESTORE]</a>
             <?php endif; ?>
             <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear_view=1" class="tui-link">[CLEAR]</a>
             <?php if ($userType !== 'anon'): ?>
-                <a href="index.php?page=export" class="tui-link">[RGPD]</a>
+            <a href="index.php?page=export" class="tui-link">[RGPD]</a>
             <?php endif; ?>
             <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
         </div>
