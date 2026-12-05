@@ -17,7 +17,8 @@ $forum = $board['label'];
 $page_name = $board['title'];
 
 $currentUser = $_SESSION['user'] ?? 'Anon';
-$is_admin = !empty($_SESSION['is_admin']);
+$userType = $_SESSION['usertype'] ?? 'anon';
+$is_admin = ($userType === 'admin');
 $error = null;
 
 $rawSettings = $pdo->query("SELECT `setting_key`, `setting_value` FROM `site_settings`")->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -57,28 +58,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     $message = trim($_POST['message'] ?? '');
 
     if ($violation = ContentFilter::check($message)) {
-        $error = $violation;
-    } elseif ($currentUser === 'Anon' && $user !== '' && ($violationUser = ContentFilter::check($user))) {
-        $error = 'Invalid nick: ' . $violationUser;
+    	$error = $violation;
+    } elseif ($userType === 'anon' && $user !== '' && ($violationUser = ContentFilter::check($user))) {
+    	$error = 'Invalid nick: ' . $violationUser;
     } elseif ($message !== '') {
-        $displayName = $currentUser !== 'Anon' ? $currentUser : ($user !== '' ? $user : 'Anon');
+    	$displayName = ($userType !== 'anon') ? $currentUser : ($user !== '' ? $user : 'Anon');
 
-        $stmt = $pdo->prepare('
-            INSERT INTO `messages` (`date`, `user`, `message`, `ip_hash`)
-            VALUES (NOW(), :user, :message, :ip_hash)
-        ');
-        $stmt->execute([
-            'user' => $displayName,
-            'message' => $message,
-            'ip_hash' => $ip_hash,
-        ]);
+    	$stmt = $pdo->prepare('
+            INSERT INTO `messages` (`date`, `user`, `usertype`, `message`, `ip_hash`)
+            VALUES (NOW(), :user, :usertype, :message, :ip_hash)
+    	');
+    	$stmt->execute([
+            'user'     => $displayName,
+            'usertype' => $userType,
+            'message'  => $message,
+            'ip_hash'  => $ip_hash,
+    	]);
 
-        if ($currentUser === 'Anon' && $user !== '') {
-            $_SESSION['user'] = $user;
-        }
+    	if ($userType === 'anon') {
+            $_SESSION['user'] = $user !== '' ? $user : 'Anon';
+    	}
 
-        header('Location: index.php?page=board&b=' . urlencode($board['slug']));
-        exit;
+    	header('Location: index.php?page=board&b=' . urlencode($board['slug']));
+    	exit;
     }
 }
 $globalClearId = (int) ($rawSettings['chat_clear_id'] ?? 0);
@@ -103,6 +105,7 @@ $stmt = $pdo->prepare('
     SELECT
         `id`,
         `user`,
+        `usertype`,
         `message`,
         DATE_FORMAT(`date`, "%d/%m %H:%i:%s") AS `hour`
     FROM `messages`

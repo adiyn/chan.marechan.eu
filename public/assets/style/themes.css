@@ -8,6 +8,10 @@
     --mono-inv-fg: #000000;
     --mono-border: #ffffff;
     --font: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "Courier New", monospace;
+    --mono-nick-anon: #999999;
+    --mono-nick-user: #ffffff;
+    --mono-nick-admin: var(--mono-inv-fg);
+    --mono-nick-admin-bg: var(--mono-inv-bg);
 }
 
 [data-theme="term-green"] {
@@ -17,6 +21,8 @@
     --mono-inv-bg: #33ff33;
     --mono-inv-fg: #030a03;
     --mono-border: #33ff33;
+    --mono-nick-anon: #248f24;
+    --mono-nick-user: #80ff80;
 }
 
 [data-theme="term-amber"] {
@@ -26,6 +32,8 @@
     --mono-inv-bg: #ffb000;
     --mono-inv-fg: #0c0800;
     --mono-border: #ffb000;
+    --mono-nick-anon: #a67200;
+    --mono-nick-user: #ffd266;
 }
 
 [data-theme="term-matrix"] {
@@ -35,6 +43,8 @@
     --mono-inv-bg: #00ff66;
     --mono-inv-fg: #000000;
     --mono-border: #00aa44;
+    --mono-nick-anon: #008836;
+    --mono-nick-user: #70ffb0;
 }
 
 * {

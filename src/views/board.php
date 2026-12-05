@@ -41,9 +41,9 @@
                 <?php foreach ($messages as $msg): ?>
                     <div class="msg-row">
                         <span class="col-time"><?= htmlspecialchars($msg['hour']) ?></span>
-                        <span class="col-user">&lt;<?= htmlspecialchars($msg['user']) ?>&gt;</span>
-                        <span class="col-text"><?= htmlspecialchars($msg['message']) ?></span>
-                    </div>
+    			<span class="col-user role-<?= htmlspecialchars($msg['usertype'] ?? 'anon') ?>">&lt;<?= htmlspecialchars($msg['user']) ?>&gt;</span>
+    			<span class="col-text"><?= htmlspecialchars($msg['message']) ?></span>
+		    </div>
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
@@ -52,13 +52,16 @@
     <!-- Status / Notice Bar -->
     <div class="tui-status-sub">
         <div class="sub-left">
-            <span>USER: <?= htmlspecialchars($currentUser) ?></span>
+            <span>USER: <span class="role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span></span>
             <?php if ($is_chat_locked): ?>
                 <span class="badge-notice">[CHAT_LOCKED]</span>
             <?php endif; ?>
             <?php if (!empty($error)): ?>
                 <span class="badge-alert">[ERR: <?= htmlspecialchars($error) ?>]</span>
             <?php endif; ?>
+	    <?php if ($userType !== 'anon'): ?>
+    		<a href="index.php?page=export" class="tui-link">[RGPD]</a>
+	    <?php endif; ?>
         </div>
         <div class="sub-right">
             <?php if ($currentUser !== 'Anon'): ?>
@@ -76,20 +79,20 @@
     <!-- Input Line -->
     <form id="chat-input-line" class="tui-input-line" method="POST" action="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>">
         <div class="prompt-prefix">
-            <?php if ($currentUser === 'Anon'): ?>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    placeholder="nick"
-                    value="<?= htmlspecialchars($currentUser) ?>"
-                    class="tui-nick-input"
-                    autocomplete="off"
-                    <?= $is_chat_locked && !$is_admin ? 'disabled' : '' ?>
-                >
-            <?php else: ?>
-                <span class="static-nick"><?= htmlspecialchars($currentUser) ?></span>
-            <?php endif; ?>
+            <?php if ($userType === 'anon'): ?>
+    	    <input
+	        type="text"
+        	id="username"
+        	name="username"
+        	placeholder="nick"
+        	value="<?= htmlspecialchars($currentUser) ?>"
+        	class="tui-nick-input"
+        	autocomplete="off"
+            <?= $is_chat_locked && !$is_admin ? 'disabled' : '' ?>
+    		>
+	    <?php else: ?>
+    		<span class="static-nick role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span>
+	    <?php endif; ?>
             <span class="prompt-cursor">&gt;</span>
         </div>
 

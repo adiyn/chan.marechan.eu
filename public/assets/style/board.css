@@ -52,6 +52,25 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    justify-self: end;
+    max-width: 100%;
+}
+
+.role-anon {
+    color: var(--mono-nick-anon);
+    font-weight: normal;
+}
+
+.role-user {
+    color: var(--mono-nick-user);
+    font-weight: bold;
+}
+
+.role-admin {
+    color: var(--mono-nick-admin);
+    background-color: var(--mono-nick-admin-bg);
+    font-weight: bold;
+    padding: 0 3px;
 }
 
 .col-text {

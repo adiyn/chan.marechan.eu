@@ -44,14 +44,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute(['username' => $username]);
             $userData = $stmt->fetch();
 
-            if ($userData && password_verify($password, $userData['password_hash'])) {
-                $_SESSION['logged_in'] = true;
-                $_SESSION['user_id'] = (int) $userData['id'];
-                $_SESSION['user'] = $userData['username'];
-                $_SESSION['is_admin'] = ($userData['role'] === 'admin');
-                header('Location: index.php');
-                exit;
-            }
+            if (isset($_POST['join_anon'])) {
+    		$_SESSION['logged_in'] = true;
+    		$_SESSION['user'] = 'Anon';
+    		$_SESSION['usertype'] = 'anon';
+	    	$_SESSION['is_admin'] = false;
+    		header('Location: index.php');
+    		exit;
+	    }
+
+	    if ($userData && password_verify($password, $userData['password_hash'])) {
+    		$role = ($userData['role'] === 'admin') ? 'admin' : 'user';
+    		$_SESSION['logged_in'] = true;
+    		$_SESSION['user'] = $userData['username'];
+    		$_SESSION['usertype'] = $role;
+    		$_SESSION['is_admin'] = ($role === 'admin');
+    		header('Location: index.php');
+    		exit;
+	    }
+
             $error = 'Invalid credentials';
         }
     }

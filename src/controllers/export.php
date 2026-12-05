@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 $currentUser = $_SESSION['user'] ?? 'Anon';
-if ($currentUser === 'Anon') {
+if (if (($_SESSION['usertype'] ?? 'anon') === 'anon')) {
     http_response_code(403);
     exit('Not logged in.');
 }
