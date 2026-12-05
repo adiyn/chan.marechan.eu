@@ -89,13 +89,16 @@
 
             const data = await res.json();
             setChatLocked(Boolean(data.chat_locked));
+	    
+	    const nextClearId = typeof data.effective_clear_id === 'number'
+    		? data.effective_clear_id
+    		: (typeof data.global_clear_id === 'number' ? data.global_clear_id : 0);
 
-            // if an admin triggered [SOFT_CLEAR], clear the visible buffer live
-            if (!showHistory && typeof data.global_clear_id === 'number' && data.global_clear_id > lastClearId) {
-                lastClearId = data.global_clear_id;
-                lastId = Math.max(lastId, lastClearId);
-                msgBox.innerHTML = '<div class="system-line">* Buffer cleared by operator.</div>';
-            }
+	    if (!showHistory && nextClearId > lastClearId) {
+    		lastClearId = nextClearId;
+    		lastId = Math.max(lastId, lastClearId);
+    		msgBox.innerHTML = '<div class="system-line">* Buffer cleared.</div>';
+	    }
 
             if (Array.isArray(data.messages) && data.messages.length > 0) {
                 const stickToBottom = forceScroll || isNearBottom();

@@ -84,22 +84,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
     }
 }
 $globalClearId = (int) ($rawSettings['chat_clear_id'] ?? 0);
+$showHistory = ($_GET['history'] ?? '0') === '1';
 
-if (isset($_GET['clear'])) {
-    if ($_GET['clear'] === '1') {
+if (isset($_GET['clear_view'])) {
+    if ($_GET['clear_view'] === '1') {
         $_SESSION['user_clear_id'] = (int) $pdo->query('SELECT COALESCE(MAX(`id`), 0) FROM `messages`')->fetchColumn();
         $_SESSION['ignore_global_clear'] = false;
     } else {
         $_SESSION['user_clear_id'] = 0;
         $_SESSION['ignore_global_clear'] = true;
     }
-    header('Location: index.php?page=board&b=' . urlencode($board['slug']));
+    $redirect = 'index.php?page=board&b=' . urlencode($board['slug']);
+    if ($showHistory) {
+        $redirect .= '&history=1';
+    }
+    header('Location: ' . $redirect);
     exit;
 }
 
 $effectiveGlobal = !empty($_SESSION['ignore_global_clear']) ? 0 : $globalClearId;
-$minId = max($effectiveGlobal, (int) ($_SESSION['user_clear_id'] ?? 0));
-$isCleared = $minId > 0;
+$userClearId = (int) ($_SESSION['user_clear_id'] ?? 0);
+$minId = $showHistory ? 0 : max($effectiveGlobal, $userClearId);
+$isCleared = !$showHistory && ($minId > 0);
 
 $stmt = $pdo->prepare('
     SELECT

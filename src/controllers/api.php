@@ -106,8 +106,12 @@ if ($action === 'send' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $showHistory = ($_GET['history'] ?? '0') === '1';
-$minId = $showHistory ? 0 : max($globalClearId, (int) ($_SESSION['user_clear_id'] ?? 0));
-$afterId = max($minId, (int) ($_GET['after'] ?? 0));
+$effectiveGlobal = !empty($_SESSION['ignore_global_clear']) ? 0 : $globalClearId;
+$userClearId = (int) ($_SESSION['user_clear_id'] ?? 0);
+$effectiveClearId = $showHistory ? 0 : max($effectiveGlobal, $userClearId);
+
+$requestedAfter = (int) ($_GET['after'] ?? 0);
+$afterId = $requestedAfter > 0 ? max($effectiveClearId, $requestedAfter) : $effectiveClearId;
 
 $stmt = $pdo->prepare('
     SELECT
@@ -124,8 +128,9 @@ $stmt = $pdo->prepare('
 $stmt->execute(['after_id' => $afterId]);
 
 echo json_encode([
-    'chat_locked'     => $is_chat_locked,
-    'global_clear_id' => $globalClearId,
-    'messages'        => $stmt->fetchAll(),
+    'chat_locked'        => $is_chat_locked,
+    'global_clear_id'    => $globalClearId,
+    'effective_clear_id' => $effectiveClearId,
+    'messages'           => $stmt->fetchAll(),
 ]);
 exit;

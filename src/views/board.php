@@ -43,7 +43,7 @@ $lastId = !empty($messages) ? (int) end($messages)['id'] : ($minId ?? 0);
             class="tui-buffer"
             data-board="<?= htmlspecialchars($board['slug']) ?>"
             data-last-id="<?= $lastId ?>"
-            data-clear-id="<?= (int) ($globalClearId ?? 0) ?>"
+            data-clear-id="<?= (int) ($minId ?? 0) ?>"
             data-history="<?= !empty($showHistory) ? '1' : '0' ?>"
             data-is-admin="<?= $is_admin ? '1' : '0' ?>"
         >
