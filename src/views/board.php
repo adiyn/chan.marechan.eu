@@ -9,6 +9,10 @@
     <?php return; ?>
 <?php endif; ?>
 
+<?php
+$lastId = !empty($messages) ? (int) end($messages)['id'] : ($minId ?? 0);
+?>
+
 <main class="tui-workspace">
     <?php if ($is_admin): ?>
         <section class="tui-admin-bar">
@@ -25,7 +29,7 @@
                     [CHAT_LOCK:<?= $is_chat_locked ? 'ON' : 'OFF' ?>]
                 </button>
             </form>
-            <form method="POST" action="index.php?page=admin" onsubmit="return confirm('Purge ?');">
+            <form method="POST" action="index.php?page=admin" onsubmit="return confirm('Soft-clear chat for everyone?');">
                 <input type="hidden" name="action" value="clear_chat">
                 <button type="submit" class="tui-btn">[SOFT_CLEAR]</button>
             </form>
@@ -34,16 +38,24 @@
 
     <!-- Chat -->
     <section class="tui-buffer-container">
-        <div id="messages-box" class="tui-buffer">
+        <div
+            id="messages-box"
+            class="tui-buffer"
+            data-board="<?= htmlspecialchars($board['slug']) ?>"
+            data-last-id="<?= $lastId ?>"
+            data-clear-id="<?= (int) ($globalClearId ?? 0) ?>"
+            data-history="<?= !empty($showHistory) ? '1' : '0' ?>"
+            data-is-admin="<?= $is_admin ? '1' : '0' ?>"
+        >
             <?php if (empty($messages)): ?>
                 <div class="system-line">* Buffer empty. Ready for transmission.</div>
             <?php else: ?>
                 <?php foreach ($messages as $msg): ?>
                     <div class="msg-row">
                         <span class="col-time"><?= htmlspecialchars($msg['hour']) ?></span>
-    			<span class="col-user role-<?= htmlspecialchars($msg['usertype'] ?? 'anon') ?>">&lt;<?= htmlspecialchars($msg['user']) ?>&gt;</span>
-    			<span class="col-text"><?= htmlspecialchars($msg['message']) ?></span>
-		    </div>
+                        <span class="col-user role-<?= htmlspecialchars($msg['usertype'] ?? 'anon') ?>">&lt;<?= htmlspecialchars($msg['user']) ?>&gt;</span>
+                        <span class="col-text"><?= htmlspecialchars($msg['message']) ?></span>
+                    </div>
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
@@ -52,27 +64,21 @@
     <!-- Status / Notice Bar -->
     <div class="tui-status-sub">
         <div class="sub-left">
-            <span>USER: <span class="role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span></span>
-            <?php if ($is_chat_locked): ?>
-                <span class="badge-notice">[CHAT_LOCKED]</span>
-            <?php endif; ?>
-            <?php if (!empty($error)): ?>
-                <span class="badge-alert">[ERR: <?= htmlspecialchars($error) ?>]</span>
-            <?php endif; ?>
-	    <?php if ($userType !== 'anon'): ?>
-    		<a href="index.php?page=export" class="tui-link">[RGPD]</a>
-	    <?php endif; ?>
+            <span>USER: <span id="js-current-user" class="role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span></span>
+            <span id="js-lock-badge" class="badge-notice"<?= $is_chat_locked ? '' : ' hidden' ?>>[CHAT_LOCKED]</span>
+            <span id="js-error" class="badge-alert"<?= !empty($error) ? '' : ' hidden' ?>><?= !empty($error) ? '[ERR: ' . htmlspecialchars($error) . ']' : '' ?></span>
         </div>
         <div class="sub-right">
-            <?php if ($currentUser !== 'Anon'): ?>
-                <a href="index.php?page=export" class="tui-link">[GDPR]</a>
+            <?php if (!empty($showHistory)): ?>
+                <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>" class="tui-link">[HIDE_OLD]</a>
+            <?php else: ?>
+                <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;history=1" class="tui-link">[SHOW_ALL]</a>
             <?php endif; ?>
-                <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
-            <?php if ($isCleared): ?>
-    		<a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear=0" class="tui-link">[RESTORE]</a>
-	    <?php else: ?>
-    		<a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear=1" class="tui-link">[CLEAR]</a>
-    	    <?php endif; ?>
+            <a href="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>&amp;clear_view=1" class="tui-link">[CLEAR]</a>
+            <?php if ($userType !== 'anon'): ?>
+                <a href="index.php?page=export" class="tui-link">[RGPD]</a>
+            <?php endif; ?>
+            <a href="index.php?logout=1" class="tui-link">[DISCONNECT]</a>
         </div>
     </div>
 
@@ -80,19 +86,19 @@
     <form id="chat-input-line" class="tui-input-line" method="POST" action="index.php?page=board&amp;b=<?= urlencode($board['slug']) ?>">
         <div class="prompt-prefix">
             <?php if ($userType === 'anon'): ?>
-    	    <input
-	        type="text"
-        	id="username"
-        	name="username"
-        	placeholder="nick"
-        	value="<?= htmlspecialchars($currentUser) ?>"
-        	class="tui-nick-input"
-        	autocomplete="off"
-            <?= $is_chat_locked && !$is_admin ? 'disabled' : '' ?>
-    		>
-	    <?php else: ?>
-    		<span class="static-nick role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span>
-	    <?php endif; ?>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="nick"
+                    value="<?= htmlspecialchars($currentUser) ?>"
+                    class="tui-nick-input"
+                    autocomplete="off"
+                    <?= $is_chat_locked && !$is_admin ? 'disabled' : '' ?>
+                >
+            <?php else: ?>
+                <span class="static-nick role-<?= htmlspecialchars($userType) ?>"><?= htmlspecialchars($currentUser) ?></span>
+            <?php endif; ?>
             <span class="prompt-cursor">&gt;</span>
         </div>
 
@@ -113,9 +119,4 @@
     </form>
 </main>
 
-<script>
-    const msgBox = document.getElementById('messages-box');
-    if (msgBox) {
-        msgBox.scrollTop = msgBox.scrollHeight;
-    }
-</script>
+<script src="assets/js/board.js"></script>
